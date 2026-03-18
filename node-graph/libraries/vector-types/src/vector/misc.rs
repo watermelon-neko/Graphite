@@ -108,10 +108,10 @@ pub enum PointSpacingType {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize, Hash, DynAny, specta::Type, node_macro::ChoiceType)]
 #[widget(Radio)]
 pub enum RepeatSpacing {
+	Envelope,
 	#[default]
 	Span,
 	Pitch,
-	Envelope,
 	Gap,
 }
 
@@ -119,8 +119,8 @@ pub enum RepeatSpacing {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize, Hash, DynAny, specta::Type, node_macro::ChoiceType)]
 #[widget(Radio)]
 pub enum AngularSpacing {
-	Span,
 	#[default]
+	Span,
 	Pitch,
 }
 

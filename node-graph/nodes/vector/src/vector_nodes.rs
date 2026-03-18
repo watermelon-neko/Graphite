@@ -325,7 +325,7 @@ async fn circular_repeat<I: 'n + Send + Clone>(
 	_: impl Ctx,
 	#[implementations(Table<Graphic>, Table<Vector>, Table<Raster<CPU>>, Table<Color>, Table<GradientStops>)] instance: Table<I>,
 	start_angle: Angle,
-	end_angle: Angle,
+	delta_angle: Angle,
 	spacing: AngularSpacing,
 	#[unit(" px")]
 	#[default(5)]
@@ -337,11 +337,11 @@ async fn circular_repeat<I: 'n + Send + Clone>(
 	let start_angle = start_angle.to_radians();
 	let angle_step = match spacing {
 		AngularSpacing::Span => {
-			let span = end_angle.to_radians() - start_angle;
+			let span = delta_angle.to_radians();
 			if total > 0. { span / total } else { 0. }
 		}
 		AngularSpacing::Pitch => {
-			let pitch = end_angle.to_radians();
+			let pitch = delta_angle.to_radians();
 			if pitch.abs() > 1e-10 { pitch } else { TAU / count as f64 }
 		}
 	};
@@ -2550,6 +2550,31 @@ mod test {
 
 		for (index, (_, manipulator_groups)) in vector.region_manipulator_groups().enumerate() {
 			let expected_angle = (index as f64 + 1.) * 45.;
+
+			let center = (manipulator_groups[0].anchor + manipulator_groups[2].anchor) / 2.;
+			let actual_angle = DVec2::Y.angle_to(center).to_degrees();
+
+			assert!((actual_angle - expected_angle).abs() % 360. < 1e-5, "Expected {expected_angle} found {actual_angle}");
+		}
+	}
+	#[tokio::test]
+	async fn circular_repeat_span() {
+		let repeated = super::circular_repeat(
+			Footprint::default(),
+			vector_node_from_bezpath(Rect::new(-1., -1., 1., 1.).to_path(DEFAULT_ACCURACY)),
+			45.,
+			315.,
+			AngularSpacing::Span,
+			4.,
+			8,
+		)
+		.await;
+		let vector_table = super::flatten_path(Footprint::default(), repeated).await;
+		let vector = vector_table.iter().next().unwrap().element;
+		assert_eq!(vector.region_manipulator_groups().count(), 8);
+
+		for (index, (_, manipulator_groups)) in vector.region_manipulator_groups().enumerate() {
+			let expected_angle = 45. + index as f64 * 45.;
 
 			let center = (manipulator_groups[0].anchor + manipulator_groups[2].anchor) / 2.;
 			let actual_angle = DVec2::Y.angle_to(center).to_degrees();

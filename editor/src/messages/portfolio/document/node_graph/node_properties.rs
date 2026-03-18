@@ -151,7 +151,18 @@ pub(crate) fn property_from_type(
 				// Aliased types (ambiguous values)
 				Some("Percentage") | Some("PercentageF32") => number_widget(default_info, number_input.percentage().min(min(0.)).max(max(100.))).into(),
 				Some("SignedPercentage") | Some("SignedPercentageF32") => number_widget(default_info, number_input.percentage().min(min(-100.)).max(max(100.))).into(),
-				Some("Angle") | Some("AngleF32") => number_widget(default_info, number_input.mode_range().min(min(-180.)).max(max(180.)).unit(unit.unwrap_or("°"))).into(),
+				Some("Angle") | Some("AngleF32") => {
+					let mut angle_input = number_input.unit(unit.unwrap_or("°"));
+					if range.is_none() {
+						if let Some(number_min) = number_min {
+							angle_input = angle_input.min(number_min);
+						}
+						if let Some(number_max) = number_max {
+							angle_input = angle_input.max(number_max);
+						}
+					}
+					number_widget(default_info, angle_input).into()
+				}
 				Some("Multiplier") => number_widget(default_info, number_input.unit(unit.unwrap_or("x"))).into(),
 				Some("PixelLength") => number_widget(default_info, number_input.min(min(0.)).unit(unit.unwrap_or(" px"))).into(),
 				Some("Length") => number_widget(default_info, number_input.min(min(0.))).into(),
