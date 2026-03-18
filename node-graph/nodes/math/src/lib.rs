@@ -765,13 +765,13 @@ fn color_value(_: impl Ctx, _primary: (), #[default(Color::BLACK)] color: Table<
 	color
 }
 
-/// Constructs a gradient value which may be set to any sequence of color stops to represent the transition between colors.
+/// Constructs a gradient stops value which may be set to any sequence of color stops to represent the transition between colors.
 #[node_macro::node(category("Value"))]
-fn gradient_value(_: impl Ctx, _primary: (), gradient: GradientStops) -> GradientStops {
+fn gradient_stops_value(_: impl Ctx, _primary: (), gradient: GradientStops) -> GradientStops {
 	gradient
 }
 
-/// Constructs a gradient value which may be set to any sequence of color stops to represent the transition between colors.
+/// Constructs a gradient stops value which may be set to any sequence of color stops to represent the transition between colors.
 #[node_macro::node(category("Value"))]
 fn gradient_table_value(_: impl Ctx, _primary: (), gradient: GradientStops) -> Table<GradientStops> {
 	Table::new_from_element(gradient)
@@ -779,7 +779,7 @@ fn gradient_table_value(_: impl Ctx, _primary: (), gradient: GradientStops) -> T
 
 /// Constructs a gradient with color stops, type (linear/radial), and start/end positions.
 #[node_macro::node(category("Value"))]
-fn gradient(_: impl Ctx, _primary: (), stops: GradientStops, gradient_type: GradientType, #[default(DVec2::new(0., 0.5))] start: DVec2, #[default(DVec2::new(1., 0.5))] end: DVec2) -> Gradient {
+fn gradient_value(_: impl Ctx, _primary: (), stops: GradientStops, gradient_type: GradientType, #[default(DVec2::new(0., 0.5))] start: DVec2, #[default(DVec2::new(1., 0.5))] end: DVec2) -> Gradient {
 	Gradient { stops, gradient_type, start, end }
 }
 

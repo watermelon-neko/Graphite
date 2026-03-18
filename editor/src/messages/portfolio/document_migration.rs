@@ -287,7 +287,7 @@ const NODE_REPLACEMENTS: &[NodeReplacement<'static>] = &[
 		aliases: &["graphene_math_nodes::GradientTableValueNode", "graphene_core::ops::GradientTableValueNode"],
 	},
 	NodeReplacement {
-		node: graphene_std::math_nodes::gradient_value::IDENTIFIER,
+		node: graphene_std::math_nodes::gradient_stops_value::IDENTIFIER,
 		aliases: &["graphene_math_nodes::GradientValueNode", "graphene_core::ops::GradientValueNode"],
 	},
 	NodeReplacement {
